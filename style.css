@@ -1,0 +1,526 @@
+
+/* ============================================================
+   J.A.R.V.I.S. - STARK INDUSTRIES
+   VERSION 6.0 ENHANCED
+   STYLE SYSTEM
+   ============================================================ */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --background: #050b13;
+    --panel: rgba(8, 24, 39, 0.88);
+    --panel-light: rgba(13, 39, 58, 0.75);
+    --cyan: #00d9ff;
+    --blue: #008cff;
+    --text: #e8faff;
+    --muted: #7898a9;
+    --border: rgba(0, 217, 255, 0.25);
+    --shadow: 0 0 25px rgba(0, 217, 255, 0.12);
+}
+
+body {
+    min-height: 100vh;
+    background:
+        radial-gradient(circle at 50% 20%, #102c42 0%, transparent 35%),
+        linear-gradient(135deg, #02060b, #071522 55%, #02060b);
+    color: var(--text);
+    font-family: "Segoe UI", Arial, sans-serif;
+    overflow-x: hidden;
+    padding: 30px 18px;
+}
+
+/* ARRIÈRE-PLAN */
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.15;
+    background-image:
+        linear-gradient(rgba(0, 217, 255, 0.08) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 217, 255, 0.08) 1px, transparent 1px);
+    background-size: 45px 45px;
+    mask-image: linear-gradient(to bottom, black, transparent);
+}
+
+/* CONTENEUR PRINCIPAL */
+
+.container,
+main {
+    width: 100%;
+    max-width: 1150px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+}
+
+/* EN-TÊTE */
+
+.header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.header h1 {
+    color: var(--cyan);
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    letter-spacing: 9px;
+    font-weight: 300;
+    text-shadow: 0 0 18px rgba(0, 217, 255, 0.65);
+}
+
+.header p {
+    color: var(--muted);
+    letter-spacing: 4px;
+    font-size: 0.75rem;
+    margin-top: 9px;
+}
+
+.system-online {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    margin-top: 17px;
+    color: #43ffb0;
+    font-size: 0.75rem;
+    letter-spacing: 2px;
+}
+
+.system-online::before {
+    content: "";
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #43ffb0;
+    box-shadow: 0 0 12px #43ffb0;
+    animation: pulse 1.5s infinite;
+}
+
+.system-online.offline {
+    color: #ff6262;
+}
+
+.system-online.offline::before {
+    background: #ff6262;
+    box-shadow: 0 0 12px #ff6262;
+}
+
+/* RÉACTEUR */
+
+.reactor {
+    position: relative;
+    width: 220px;
+    height: 220px;
+    margin: 30px auto;
+    display: grid;
+    place-items: center;
+}
+
+.reactor-ring {
+    position: absolute;
+    border-radius: 50%;
+    border: 2px solid transparent;
+}
+
+.ring-one {
+    inset: 0;
+    border-top-color: var(--cyan);
+    border-bottom-color: var(--cyan);
+    box-shadow: 0 0 15px rgba(0, 217, 255, 0.25);
+    animation: rotate 8s linear infinite;
+}
+
+.ring-two {
+    inset: 17px;
+    border-left-color: var(--blue);
+    border-right-color: var(--blue);
+    animation: rotateReverse 5s linear infinite;
+}
+
+.ring-three {
+    inset: 34px;
+    border: 1px dashed rgba(0, 217, 255, 0.7);
+    animation: rotate 12s linear infinite;
+}
+
+.reactor-core {
+    width: 105px;
+    height: 105px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #ffffff 0%, #7ceeff 18%, #00aaff 48%, #004b83 75%);
+    box-shadow:
+        0 0 20px var(--cyan),
+        0 0 55px rgba(0, 217, 255, 0.6),
+        inset 0 0 18px white;
+    animation: reactorPulse 2.5s ease-in-out infinite;
+}
+
+.reactor-letter {
+    position: absolute;
+    color: #00131f;
+    font-size: 2.2rem;
+    font-weight: 800;
+    text-shadow: 0 0 5px white;
+}
+
+/* PANNEAUX SYSTÈME */
+
+.system-panels {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+    margin: 30px 0;
+}
+
+.panel {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 20px 12px;
+    text-align: center;
+    box-shadow: var(--shadow);
+    transition: 0.25s ease;
+}
+
+.panel:hover {
+    border-color: var(--cyan);
+    transform: translateY(-3px);
+    box-shadow: 0 0 22px rgba(0, 217, 255, 0.2);
+}
+
+.panel h3 {
+    color: var(--muted);
+    font-size: 0.7rem;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+}
+
+.panel p {
+    color: var(--cyan);
+    font-size: 0.9rem;
+    letter-spacing: 1px;
+}
+
+/* PANNEAU DE CONVERSATION */
+
+.conversation-panel,
+.commands-panel {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 22px;
+    margin-top: 22px;
+    box-shadow: var(--shadow);
+}
+
+.conversation-panel h2,
+.commands-panel h2 {
+    color: var(--cyan);
+    font-size: 0.9rem;
+    letter-spacing: 3px;
+    font-weight: 400;
+    margin-bottom: 18px;
+}
+
+#conversation {
+    height: 320px;
+    overflow-y: auto;
+    padding: 12px;
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: 6px;
+    border: 1px solid rgba(0, 217, 255, 0.08);
+    scroll-behavior: smooth;
+}
+
+/* MESSAGES */
+
+.message {
+    max-width: 85%;
+    padding: 12px 15px;
+    margin-bottom: 13px;
+    border-radius: 8px;
+    line-height: 1.5;
+    font-size: 0.9rem;
+    animation: messageAppear 0.25s ease;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.message.user {
+    margin-left: auto;
+    background: rgba(0, 140, 255, 0.16);
+    border: 1px solid rgba(0, 140, 255, 0.35);
+}
+
+.message.assistant {
+    margin-right: auto;
+    background: rgba(0, 217, 255, 0.08);
+    border: 1px solid rgba(0, 217, 255, 0.22);
+}
+
+.message-time {
+    display: block;
+    margin-top: 6px;
+    color: var(--muted);
+    font-size: 0.65rem;
+}
+
+.typing {
+    color: var(--cyan);
+    opacity: 0.7;
+    animation: pulse 1s infinite;
+}
+
+/* FORMULAIRE DE CHAT */
+
+.chat-form {
+    display: flex;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+#chatInput {
+    flex: 1;
+    min-width: 0;
+    padding: 14px;
+    color: var(--text);
+    background: rgba(0, 0, 0, 0.35);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    outline: none;
+    font-size: 0.95rem;
+    transition: 0.2s;
+}
+
+#chatInput:focus {
+    border-color: var(--cyan);
+    box-shadow: 0 0 12px rgba(0, 217, 255, 0.15);
+}
+
+button {
+    border: 1px solid var(--cyan);
+    background: rgba(0, 217, 255, 0.12);
+    color: var(--cyan);
+    padding: 12px 20px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+    letter-spacing: 1px;
+    transition: 0.2s ease;
+}
+
+button:hover {
+    color: #00131f;
+    background: var(--cyan);
+    box-shadow: 0 0 18px rgba(0, 217, 255, 0.35);
+}
+
+button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+/* BOUTON VOCAL */
+
+#speakButton {
+    margin-top: 12px;
+    width: 100%;
+    padding: 13px;
+}
+
+/* COMMANDES */
+
+.commands-panel p {
+    color: var(--muted);
+    line-height: 1.8;
+    font-size: 0.85rem;
+}
+
+/* SCROLLBAR */
+
+#conversation::-webkit-scrollbar {
+    width: 6px;
+}
+
+#conversation::-webkit-scrollbar-thumb {
+    background: rgba(0, 217, 255, 0.4);
+    border-radius: 10px;
+}
+
+#conversation::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+/* PIED DE PAGE */
+
+footer {
+    margin-top: 35px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 0.7rem;
+    letter-spacing: 2px;
+}
+
+/* ANIMATIONS */
+
+@keyframes rotate {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+@keyframes rotateReverse {
+    from { transform: rotate(360deg); }
+    to { transform: rotate(0deg); }
+}
+
+@keyframes reactorPulse {
+    0%, 100% {
+        transform: scale(1);
+        filter: brightness(1);
+    }
+    50% {
+        transform: scale(1.06);
+        filter: brightness(1.3);
+    }
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.4; }
+}
+
+@keyframes messageAppear {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 750px) {
+    body {
+        padding: 20px 12px;
+    }
+
+    .system-panels {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .reactor {
+        width: 180px;
+        height: 180px;
+    }
+
+    .reactor-core {
+        width: 85px;
+        height: 85px;
+    }
+
+    #conversation {
+        height: 280px;
+    }
+}
+
+@media (max-width: 450px) {
+    .header h1 {
+        letter-spacing: 5px;
+    }
+
+    .chat-form {
+        flex-wrap: wrap;
+    }
+
+    #chatInput {
+        flex-basis: 100%;
+    }
+
+    .chat-form button {
+        flex: 1;
+    }
+
+    .conversation-panel,
+    .commands-panel {
+        padding: 15px;
+    }
+}
+
+/* ============================================================
+   J.A.R.V.I.S. — MODE VEILLE ROUGE
+   ============================================================ */
+
+body.standby {
+    filter: grayscale(0.85);
+}
+
+body.standby .header h1,
+body.standby .header p,
+body.standby #status {
+    color: #777 !important;
+    text-shadow: none;
+}
+
+body.standby .system-online {
+    color: #ff3434;
+}
+
+body.standby .system-online::before {
+    background: #ff3434;
+    box-shadow: 0 0 12px #ff3434;
+}
+
+body.standby .reactor-ring {
+    border-color: rgba(130, 130, 130, 0.35);
+    box-shadow: none;
+    animation-play-state: paused;
+}
+
+body.standby .reactor-core {
+    background: radial-gradient(circle, #ffaaaa, #bd1111 55%, #450000);
+    box-shadow: 0 0 20px #ff2020, 0 0 45px rgba(255, 0, 0, 0.5);
+    animation: none;
+}
+
+body.standby .reactor-letter {
+    color: #300000;
+    text-shadow: 0 0 5px #ff7777;
+}
+
+body.standby .panel {
+    background: rgba(35, 35, 35, 0.9);
+    border-color: #555;
+    box-shadow: none;
+}
+
+body.standby .panel h3,
+body.standby .panel p {
+    color: #999;
+}
+
+body.standby .conversation-panel,
+body.standby .commands-panel {
+    border-color: #555;
+    filter: grayscale(1);
+}
+
+body.standby #chatInput {
+    background: #222;
+    border-color: #555;
+}
+
+body.standby button {
+    background: #292929;
+    color: #888;
+    border-color: #555;
+    cursor: not-allowed;
+}

@@ -1,0 +1,140 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <link rel="icon" type="image/png" href="jarvis-icon.png">
+<link rel="apple-touch-icon" href="jarvis-icon.png">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>J.A.R.V.I.S. - Stark Industries</title>
+
+    <link rel="stylesheet" href="style.css">
+    
+</head>
+
+<body>
+
+    <main class="container">
+
+        <!-- EN-TÊTE -->
+
+        <header class="header">
+            <h1>J.A.R.V.I.S.</h1>
+
+            <p>JUST A RATHER VERY INTELLIGENT SYSTEM</p>
+
+            <div class="system-online">
+                SYSTEM ONLINE
+            </div>
+        </header>
+
+        <!-- RÉACTEUR -->
+
+        <section class="reactor">
+
+            <div class="reactor-ring ring-one"></div>
+            <div class="reactor-ring ring-two"></div>
+            <div class="reactor-ring ring-three"></div>
+
+            <div class="reactor-core"></div>
+
+            <div class="reactor-letter">J</div>
+
+        </section>
+
+        <!-- STATUT -->
+
+        <p id="status" style="text-align:center; color:#00d9ff;">
+            INITIALIZING SYSTEM...
+        </p>
+
+        <!-- PANNEAUX SYSTÈME -->
+
+        <section class="system-panels">
+
+            <div class="panel">
+                <h3>PROCESSOR</h3>
+                <p>ONLINE</p>
+            </div>
+
+            <div class="panel">
+                <h3>VOICE SYSTEM</h3>
+                <p>READY</p>
+            </div>
+
+            <div class="panel">
+                <h3>MEMORY</h3>
+                <p>LOCAL STORAGE</p>
+            </div>
+
+            <div class="panel">
+                <h3>STARK NETWORK</h3>
+                <p>CONNECTED</p>
+            </div>
+
+        </section>
+
+        <!-- CONVERSATION -->
+
+        <section class="conversation-panel">
+
+            <h2>COMMUNICATION INTERFACE</h2>
+
+            <div id="conversation">
+
+                <div class="message assistant">
+                    Bonjour. J.A.R.V.I.S. est à votre disposition.
+                </div>
+
+            </div>
+
+            <form id="chatForm" class="chat-form">
+
+                <input
+                    type="text"
+                    id="chatInput"
+                    placeholder="Donnez une instruction à J.A.R.V.I.S..."
+                    autocomplete="off"
+                >
+
+                <button type="submit" id="sendButton">
+                    ENVOYER
+                </button>
+
+            </form>
+
+            <button type="button" id="speakButton">
+                ACTIVER LE MICROPHONE
+            </button>
+
+        </section>
+
+        <!-- COMMANDES -->
+
+        <section class="commands-panel">
+
+            <h2>COMMAND CENTER</h2>
+
+            <p>
+                Heure et date · Notes · Mémoire ·
+                Reconnaissance vocale · Synthèse vocale ·
+                Gestion de conversation · Mode veille
+            </p>
+
+        </section>
+
+        <!-- PIED DE PAGE -->
+
+        <footer>
+            STARK INDUSTRIES © 2026
+            <br>
+            J.A.R.V.I.S. VERSION 5.9 ENHANCED
+        </footer>
+
+    </main>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
